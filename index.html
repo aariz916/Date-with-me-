@@ -1,532 +1,397 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Date With You ♡</title>
-
+<title>A Little Date Plan 💗</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
+*{box-sizing:border-box}
 body{
-font-family:'Trebuchet MS',sans-serif;
-background:linear-gradient(135deg,#ffe0eb,#fff5f8,#fce4ec);
-color:#683b50;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:18px;
+ margin:0;min-height:100vh;padding:22px 14px;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#ffe1ed,#f8c4d8,#fff0f5);
+ font-family:Arial,sans-serif;color:#59414c;overflow-x:hidden
 }
-
-.container{
-background:#ffffffed;
-width:100%;
-max-width:440px;
-padding:28px 22px;
-border-radius:26px;
-text-align:center;
-box-shadow:0 12px 40px #b65d7b25;
+.card{
+ width:100%;max-width:440px;background:#fff;
+ border-radius:26px;padding:28px 22px;text-align:center;
+ box-shadow:0 12px 40px #a94b7030;
+ animation:appear .6s ease
 }
-
-.page{display:none}
-.page.active{display:block}
-
-.heart{
-font-size:55px;
-margin-bottom:15px;
-animation:beat 1.3s infinite;
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-@keyframes beat{
-50%{transform:scale(1.15)}
-}
-
-h1{
-font-family:Georgia,serif;
-font-size:30px;
-margin-bottom:13px;
-}
-
-p{
-color:#997184;
-line-height:1.7;
-margin-bottom:18px;
-}
-
+h1{color:#d94379;font-size:27px}
+h2{font-size:21px;color:#c83c70}
+p{line-height:1.65;color:#806b76}
+.emoji{font-size:48px;margin:5px}
 button{
-border:0;
-border-radius:30px;
-padding:13px 24px;
-font-size:15px;
-cursor:pointer;
-margin:7px;
+ border:0;border-radius:30px;padding:13px 22px;
+ font-size:15px;font-weight:bold;cursor:pointer
 }
-
-.yes,.primary{
-background:#df759a;
-color:white;
+.primary{background:#e84d83;color:white}
+.secondary{background:#f5e8ee;color:#765c69}
+.buttons{display:flex;justify-content:center;gap:22px;margin-top:25px}
+#no{
+ position:fixed;left:57%;top:68%;z-index:10;
+ transition:left .16s,top .16s
 }
-
-.primary{
-width:100%;
-margin:15px 0 0;
-}
-
-label{
-display:block;
-text-align:left;
-font-size:14px;
-margin:13px 0 6px;
-}
-
+.hidden{display:none!important}
 input,select,textarea{
-width:100%;
-padding:13px;
-border:1px solid #edc4d4;
-border-radius:12px;
-background:#fffafd;
-color:#683b50;
-font-size:14px;
+ width:100%;padding:14px;margin:8px 0 15px;
+ border:1px solid #f0c5d5;border-radius:14px;
+ font-size:16px;background:#fff9fb;color:#654b57
 }
-
-textarea{
-min-height:75px;
-resize:vertical;
+label{
+ display:block;text-align:left;font-weight:bold;
+ color:#9b5570;margin-top:12px
 }
-
+.options{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin:18px 0
+}
 .option{
-display:block;
-background:#fff1f6;
-padding:13px;
-margin:9px 0;
-border-radius:12px;
-text-align:left;
+ border:1px solid #f2c7d7;border-radius:15px;
+ padding:13px 8px;background:#fff8fb;
+ cursor:pointer;font-size:14px
 }
-
-.option input{
-width:auto;
-margin-right:8px;
+.option.selected{
+ background:#ffe0eb;border:2px solid #df6490
 }
-
-.summary{
-background:#fff1f6;
-padding:17px;
-border-radius:15px;
-text-align:left;
-line-height:2;
-overflow-wrap:anywhere;
+.progress{color:#d45b86;font-size:13px;margin-bottom:18px}
+.note{
+ text-align:left;background:#fff5f8;padding:16px;
+ border-radius:17px;line-height:1.7
 }
-
-.small{
-font-size:12px;
-margin-top:20px;
+#celebration{
+ position:fixed;inset:0;pointer-events:none;
+ overflow:hidden;z-index:20
 }
-
+.float{
+ position:absolute;bottom:-50px;
+ animation:floatUp 3.5s ease-in forwards;font-size:27px
+}
+@keyframes floatUp{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:1}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.pop{animation:pop .65s ease}
+@keyframes pop{
+ 0%{transform:scale(.4);opacity:0}
+ 70%{transform:scale(1.12)}
+ 100%{transform:scale(1);opacity:1}
+}
+.small-link{
+ background:none;border:none;color:#a34d72;
+ text-decoration:underline;margin-top:15px;font-size:13px
+}
 </style>
 </head>
-
 <body>
 
-<div class="container">
-
-<!-- WELCOME PAGE -->
-
-<section class="page active" id="page1">
-
-<div class="heart">💗</div>
-
-<h1>Hey, You!</h1>
-
-<p>
-I have a little question for you...<br>
-Would you like to go on a date with me?
-</p>
-
-<button class="yes" onclick="showPage(2)">
-YES! ♡
-</button>
-
-<p class="small">
-A little question, a little courage. 🤍
-</p>
-
-</section>
-
-
-<!-- PERSONAL DETAILS -->
-
-<section class="page" id="page2">
-
-<div class="heart">🥹</div>
-
-<h1>Yay! You said yes!</h1>
-
-<p>Let's plan our little date.</p>
-
-<label>Your name</label>
-<input id="name" placeholder="Your lovely name">
-
-<label>Choose your date</label>
-<input type="date" id="date">
-
-<label>Preferred time</label>
-<select id="time">
-<option value="">Select time</option>
-<option>10 AM - 12 PM</option>
-<option>12 PM - 3 PM</option>
-<option>3 PM - 6 PM</option>
-<option>6 PM - 8 PM</option>
-</select>
-
-<button class="primary" onclick="next(3)">
-Continue ♡
-</button>
-
-</section>
-
-
-<!-- PATNA LOCATIONS -->
-
-<section class="page" id="page3">
-
-<div class="heart">📍</div>
-
-<h1>Where shall we go?</h1>
-
-<p>Pick your favourite place in Patna.</p>
-
-<label>Select a location</label>
-
-<select id="location">
-
-<option value="">Choose a date spot</option>
-
-<optgroup label="Parks & Nature">
-<option>Eco Park</option>
-<option>Buddha Smriti Park</option>
-<option>Gandhi Maidan</option>
-<option>Patna Zoo</option>
-<option>JP Ganga Path - Marine Drive</option>
-</optgroup>
-
-<optgroup label="Museums & Culture">
-<option>Bihar Museum</option>
-<option>Patna Museum</option>
-<option>Golghar</option>
-<option>Indira Gandhi Planetarium</option>
-<option>Takht Sri Patna Sahib</option>
-</optgroup>
-
-<optgroup label="Shopping & Entertainment">
-<option>P&M Mall</option>
-<option>City Centre Mall</option>
-<option>Funtasia Water Park</option>
-</optgroup>
-
-<optgroup label="Riverside">
-<option>Gandhi Ghat</option>
-<option>NIT Ghat</option>
-<option>Collectorate Ghat</option>
-</optgroup>
-
-<option>My own favourite place</option>
-
-</select>
-
-<label>Or suggest another place</label>
-<input id="customLocation"
-placeholder="Enter your preferred location">
-
-<button class="primary" onclick="next(4)">
-Next →
-</button>
-
-</section>
-
-
-<!-- DATE ACTIVITY -->
-
-<section class="page" id="page4">
-
-<div class="heart">🌷</div>
-
-<h1>What's the vibe?</h1>
-
-<p>What would you like to do?</p>
-
-<label class="option">
-<input type="radio" name="activity" value="Coffee Date ☕">
-Coffee Date ☕
-</label>
-
-<label class="option">
-<input type="radio" name="activity" value="Movie Date 🎬">
-Movie Date 🎬
-</label>
-
-<label class="option">
-<input type="radio" name="activity" value="Long Walk 🌙">
-Long Walk 🌙
-</label>
-
-<label class="option">
-<input type="radio" name="activity" value="Shopping 🛍️">
-Shopping 🛍️
-</label>
-
-<label class="option">
-<input type="radio" name="activity" value="Dinner Date 🍽️">
-Dinner Date 🍽️
-</label>
-
-<label class="option">
-<input type="radio" name="activity" value="Exploring Patna ❤️">
-Just Exploring Patna ❤️
-</label>
-
-<button class="primary" onclick="next(5)">
-Continue ♡
-</button>
-
-</section>
-
-
-<!-- FOOD PREFERENCES -->
-
-<section class="page" id="page5">
-
-<div class="heart">🍓</div>
-
-<h1>One Last Thing!</h1>
-
-<p>What should we eat?</p>
-
-<label class="option">
-<input type="radio" name="food" value="Pizza 🍕">
-Pizza 🍕
-</label>
-
-<label class="option">
-<input type="radio" name="food" value="Burgers 🍔">
-Burgers 🍔
-</label>
-
-<label class="option">
-<input type="radio" name="food" value="Momos 🥟">
-Momos 🥟
-</label>
-
-<label class="option">
-<input type="radio" name="food" value="Ice Cream 🍦">
-Ice Cream 🍦
-</label>
-
-<label class="option">
-<input type="radio" name="food" value="Street Food 🌮">
-Street Food 🌮
-</label>
-
-<label class="option">
-<input type="radio" name="food" value="Anything works ❤️">
-Anything works ❤️
-</label>
-
-<label>Any special message for me?</label>
-
-<textarea id="message"
-placeholder="Write something cute..."></textarea>
-
-<button class="primary" onclick="finish()">
-Submit My Answers 💌
-</button>
-
-</section>
-
-
-<!-- FINAL MESSAGE -->
-
-<section class="page" id="page6">
-
-<div class="heart">💌</div>
-
-<h1>One Little Thing... ♡</h1>
-
-<p>
-Maybe this is just a little date invitation,
-but who knows? It could be the beginning
-of something beautiful.
-</p>
-
-<p>
-I don't promise a perfect day, but I do
-promise good conversations, genuine smiles,
-and some lovely memories.
-</p>
-
-<p>
-So, let's make this day a little special. 🌷
-</p>
-
-<h3 style="color:#d96e96;margin:20px 0;">
-Looking forward to seeing you. ♡
-</h3>
-
-<div class="summary" id="summary"></div>
-
-<p style="margin-top:20px">
-With a little smile, 🤍
-</p>
-
-<button class="primary" onclick="copyDetails()">
-Copy Date Details 💗
-</button>
-
-</section>
-
+<div id="celebration"></div>
+
+<!-- FIRST SCREEN -->
+<div class="card" id="welcome">
+ <div class="emoji">💗</div>
+ <h1>Okay... One Important Question 👀</h1>
+ <h2>Would you like to go on a date with me? 🫣</h2>
+ <p>I've got a little plan in mind... 🌷</p>
+ <div class="buttons">
+  <button class="primary" onclick="startDate()">YES 💕</button>
+ </div>
+ <p>Choose your answer honestly. 😊</p>
+ <button class="small-link" onclick="decline()">No thanks</button>
 </div>
 
+<button id="no" class="secondary" type="button">NO 🙃</button>
+
+<!-- DATE PLANNER -->
+<div class="card hidden" id="step1">
+ <div class="progress">Step 1 of 3 · Plan the date 💗</div>
+ <div class="emoji">🥹</div>
+ <h1>Okayyyy, it's a date! 💕</h1>
+ <p>Now let's plan our little adventure.</p>
+
+ <label>📅 Pick a date</label>
+ <input type="date" id="date">
+
+ <label>⏰ Pick a time</label>
+ <input type="time" id="time">
+
+ <label>📍 Pick our place</label>
+ <div class="options" id="places">
+  <div class="option" onclick="choose(this,'JP Ganga Path (Marine Drive)')">🌅 Marine Drive</div>
+  <div class="option" onclick="choose(this,'Ganga Riverfront')">🌊 Ganga Riverfront</div>
+  <div class="option" onclick="choose(this,'Gandhi Ghat')">🌇 Gandhi Ghat</div>
+  <div class="option" onclick="choose(this,'NIT Ghat')">🌉 NIT Ghat</div>
+  <div class="option" onclick="choose(this,'Collectorate Ghat')">🌸 Collectorate Ghat</div>
+  <div class="option" onclick="choose(this,'Eco Park')">🌳 Eco Park</div>
+  <div class="option" onclick="choose(this,'Buddha Smriti Park')">🌿 Buddha Smriti Park</div>
+  <div class="option" onclick="choose(this,'Gandhi Maidan')">🌼 Gandhi Maidan</div>
+  <div class="option" onclick="choose(this,'Patna Zoo')">🦋 Patna Zoo</div>
+  <div class="option" onclick="choose(this,'Bihar Museum')">🎨 Bihar Museum</div>
+  <div class="option" onclick="choose(this,'Golghar')">🏛️ Golghar</div>
+  <div class="option" onclick="choose(this,'Patna Museum')">🖼️ Patna Museum</div>
+  <div class="option" onclick="choose(this,'Indira Gandhi Planetarium')">🪐 Planetarium</div>
+  <div class="option" onclick="choose(this,'P&M Mall')">🛍️ P&M Mall</div>
+  <div class="option" onclick="choose(this,'City Centre Mall')">🏬 City Centre Mall</div>
+  <div class="option" onclick="choose(this,'Funtasia Water Park')">🎢 Funtasia</div>
+  <div class="option" onclick="choose(this,'Coffee Date')">☕ Coffee Date</div>
+  <div class="option" onclick="choose(this,'Surprise Me')">🎁 Surprise Me</div>
+  <div class="option" onclick="choose(this,'Your Preference')">💗 Your Preference</div>
+ </div>
+
+ <p id="placeHint">Pick somewhere and I'll describe the vibe. 💕</p>
+
+ <label>💌 Or suggest your own location</label>
+ <input type="text" id="customPlace"
+ placeholder="Your favourite place...">
+
+ <button class="primary" onclick="goFood()">Next → Food 🍽️</button>
+</div>
+
+<!-- FOOD SCREEN -->
+<div class="card hidden" id="step2">
+ <div class="progress">Step 2 of 3 · Food time 💗</div>
+ <div class="emoji">🍽️</div>
+ <h1>Okay, important question...</h1>
+ <h2>What are we eating? 👀</h2>
+ <p>Pick as many as you want.</p>
+
+ <div class="options" id="foods">
+  <div class="option" onclick="toggle(this)">🍗 Biryani</div>
+  <div class="option" onclick="toggle(this)">🥟 Momos</div>
+  <div class="option" onclick="toggle(this)">🌯 Roll</div>
+  <div class="option" onclick="toggle(this)">🍜 Chowmein</div>
+  <div class="option" onclick="toggle(this)">🍕 Pizza</div>
+  <div class="option" onclick="toggle(this)">🍔 Burger</div>
+  <div class="option" onclick="toggle(this)">🍦 Ice Cream</div>
+  <div class="option" onclick="toggle(this)">🍰 Dessert</div>
+  <div class="option" onclick="toggle(this)">✨ Anything works</div>
+ </div>
+
+ <button class="secondary" onclick="showStep('step1')">← Back</button>
+ <button class="primary" onclick="goNote()">Next → 💌</button>
+</div>
+
+<!-- FINAL NOTE -->
+<div class="card hidden" id="step3">
+ <div class="progress">Step 3 of 3 · Almost there 💗</div>
+ <div class="emoji">💐</div>
+ <h1>A Little Note For You</h1>
+
+ <div class="note">
+ Hey you,<br><br>
+ I'm genuinely glad you said yes. 🥹💗<br><br>
+ I didn't want to make this another boring
+ "so... where should we go?" conversation,
+ so here's a tiny little date planner instead. 😂<br><br>
+ Pick the day, choose the vibe, decide what we should eat.
+ No pressure to make it perfect. The company matters
+ more than the plan. 🌷<br><br>
+ Here's to good conversations, genuine smiles
+ and lovely memories.<br><br>
+ — See you soon, maybe? 🌸
+ </div>
+
+ <h2>💌 One Last Little Thing...</h2>
+ <p>Anything you want to add to our date plan?</p>
+ <textarea id="extra" maxlength="300" rows="3"
+ placeholder="A place, food, idea or random thought..."></textarea>
+
+ <button class="secondary" onclick="showStep('step2')">← Back</button>
+ <button class="primary" onclick="finish()">SUBMIT OUR PLAN 💌</button>
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div class="card hidden" id="done">
+ <div class="emoji pop">🥰💐💗</div>
+ <h1 class="pop">DATE PLAN LOCKED! 🎀</h1>
+ <h2>Our little plan is ready! 🎉</h2>
+ <p>Here's what we've planned. 💌</p>
+ <div class="note" id="summary"></div>
+ <p>Looking forward to a lovely day! 💗</p>
+ <div class="emoji">🫶🏻 ✨ 🌸 💕 🌷</div>
+ <p>See you soon. 🌷</p>
+ <button class="primary" onclick="copyPlan()">COPY DATE DETAILS 📋</button>
+ <p id="copyMessage"></p>
+</div>
+
+<!-- DECLINE SCREEN -->
+<div class="card hidden" id="declined">
+ <div class="emoji">🌷</div>
+ <h1>No worries! 💗</h1>
+ <p>Thanks for being honest. Maybe some other time. Take care! 😊</p>
+</div>
 
 <script>
+let selectedPlace="";
 
-const $ = id => document.getElementById(id);
+const no=document.getElementById("no");
 
-function showPage(n){
+function moveNo(){
+ const x=Math.random()*(window.innerWidth-no.offsetWidth);
+ const y=Math.random()*(window.innerHeight-no.offsetHeight);
+ no.style.left=Math.max(0,x)+"px";
+ no.style.top=Math.max(0,y)+"px";
+}
 
-document.querySelectorAll('.page').forEach(p=>{
-p.classList.remove('active');
+no.addEventListener("pointerenter",moveNo);
+no.addEventListener("touchstart",e=>{
+ e.preventDefault();
+ moveNo();
+},{passive:false});
+no.addEventListener("click",e=>{
+ e.preventDefault();
+ moveNo();
 });
 
-$('page'+n).classList.add('active');
-
-window.scrollTo(0,0);
-
+function celebrate(){
+ const area=document.getElementById("celebration");
+ const emojis=["💗","💕","🌸","✨","💖","🌷","🥰"];
+ for(let i=0;i<35;i++){
+  const el=document.createElement("div");
+  el.className="float";
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=Math.random()*100+"%";
+  el.style.animationDelay=Math.random()*2+"s";
+  area.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+ }
 }
 
-function next(n){
-
-if(n===3){
-
-if(!$('name').value.trim() ||
-!$('date').value || !$('time').value){
-
-alert('Please fill in your details first! ♡');
-return;
-
+function hideAll(){
+ ["welcome","step1","step2","step3","done","declined"].forEach(id=>{
+  document.getElementById(id).classList.add("hidden");
+ });
 }
 
+function startDate(){
+ celebrate();
+ no.classList.add("hidden");
+ hideAll();
+ document.getElementById("step1").classList.remove("hidden");
 }
 
-if(n===4){
-
-if(!$('location').value &&
-!$('customLocation').value.trim()){
-
-alert('Please choose a location! ♡');
-return;
-
+function decline(){
+ no.classList.add("hidden");
+ hideAll();
+ document.getElementById("declined").classList.remove("hidden");
 }
 
+function showStep(id){
+ hideAll();
+ document.getElementById(id).classList.remove("hidden");
 }
 
-if(n===5){
-
-if(!document.querySelector(
-'input[name="activity"]:checked')){
-
-alert('Please select an activity! ♡');
-return;
-
+function choose(el,value){
+ document.querySelectorAll("#places .option").forEach(x=>{
+  x.classList.remove("selected");
+ });
+ el.classList.add("selected");
+ selectedPlace=value;
+ document.getElementById("placeHint").textContent=
+ "Nice choice! "+value+" sounds lovely. 💕";
 }
 
+function toggle(el){
+ el.classList.toggle("selected");
 }
 
-showPage(n);
+function goFood(){
+ const date=document.getElementById("date").value;
+ const time=document.getElementById("time").value;
+ const custom=document.getElementById("customPlace").value.trim();
 
+ if(!date||!time){
+  alert("Please choose a date and time first. 💗");
+  return;
+ }
+
+ if(custom){
+  selectedPlace=custom;
+ }else if(!selectedPlace){
+  alert("Please choose a location first. 📍");
+  return;
+ }
+
+ showStep("step2");
 }
 
-let finalDetails='';
+function goNote(){
+ if(!document.querySelector("#foods .selected")){
+  alert("Pick at least one food option! 🍽️");
+  return;
+ }
+ showStep("step3");
+}
 
 function finish(){
+ const foods=[...document.querySelectorAll("#foods .selected")]
+ .map(x=>x.textContent).join(", ");
 
-const food=document.querySelector(
-'input[name="food"]:checked'
-);
+ const date=document.getElementById("date").value;
+ const time=document.getElementById("time").value;
+ const extra=document.getElementById("extra").value.trim();
 
-const activity=document.querySelector(
-'input[name="activity"]:checked'
-);
+ const summary=document.getElementById("summary");
+ summary.textContent="";
 
-if(!food){
+ const details=[
+  ["📅 Date: ",date],
+  ["⏰ Time: ",time],
+  ["📍 Place: ",selectedPlace],
+  ["🍽️ Food: ",foods]
+ ];
 
-alert('Please choose your favourite food! 🍓');
-return;
+ details.forEach(([label,value])=>{
+  const line=document.createElement("p");
+  const strong=document.createElement("strong");
+  strong.textContent=label;
+  line.appendChild(strong);
+  line.appendChild(document.createTextNode(value));
+  summary.appendChild(line);
+ });
 
+ if(extra){
+  const line=document.createElement("p");
+  line.textContent="💌 Note: "+extra;
+  summary.appendChild(line);
+ }
+
+ showStep("done");
+ celebrate();
 }
 
-const dateObj=new Date($('date').value+'T12:00:00');
+async function copyPlan(){
+ const date=document.getElementById("date").value;
+ const time=document.getElementById("time").value;
+ const foods=[...document.querySelectorAll("#foods .selected")]
+ .map(x=>x.textContent).join(", ");
 
-const formattedDate=dateObj.toLocaleDateString(
-'en-IN',
-{day:'numeric',month:'long',year:'numeric'}
-);
+ const extra=document.getElementById("extra").value.trim();
 
-const location=$('customLocation').value.trim()
-||$('location').value;
+ const text=
+ "Our Date Plan 💗\n"+
+ "Date: "+date+"\n"+
+ "Time: "+time+"\n"+
+ "Place: "+selectedPlace+"\n"+
+ "Food: "+foods+
+ (extra?"\nNote: "+extra:"");
 
-const details={
-name:$('name').value.trim(),
-date:formattedDate,
-time:$('time').value,
-location:location,
-activity:activity.value,
-food:food.value,
-message:$('message').value.trim() || 'No message'
-};
-
-finalDetails=
-`♡ MY DATE PLAN ♡
-
-Name: ${details.name}
-Date: ${details.date}
-Time: ${details.time}
-Location: ${details.location}
-Activity: ${details.activity}
-Food: ${details.food}
-Message: ${details.message}`;
-
-$('summary').textContent=finalDetails;
-
-showPage(6);
-
+ try{
+  await navigator.clipboard.writeText(text);
+  document.getElementById("copyMessage").textContent="Copied! 💗";
+ }catch(e){
+  document.getElementById("copyMessage").textContent=
+  "Please select and copy the details manually.";
+ }
 }
-
-function copyDetails(){
-
-if(navigator.clipboard && window.isSecureContext){
-
-navigator.clipboard.writeText(finalDetails)
-.then(()=>alert('Date details copied! ♡'))
-.catch(()=>alert('Please copy manually.'));
-
-}else{
-
-alert('Please copy the details manually.');
-
-}
-
-}
-
-const today=new Date();
-
-$('date').min=[
-today.getFullYear(),
-String(today.getMonth()+1).padStart(2,'0'),
-String(today.getDate()).padStart(2,'0')
-].join('-');
-
 </script>
-
 </body>
 </html>
