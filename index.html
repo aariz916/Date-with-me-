@@ -368,30 +368,60 @@ function finish(){
  celebrate();
 }
 
+
 async function copyPlan(){
- const date=document.getElementById("date").value;
- const time=document.getElementById("time").value;
- const foods=[...document.querySelectorAll("#foods .selected")]
- .map(x=>x.textContent).join(", ");
+ const date = document.getElementById("date").value;
+ const time = document.getElementById("time").value;
+ const foods = [...document.querySelectorAll("#foods .selected")]
+  .map(x => x.textContent).join(", ");
+ const extra = document.getElementById("extra").value.trim();
 
- const extra=document.getElementById("extra").value.trim();
+ const text =
+  "Our Date Plan 💗\n" +
+  "Date: " + date + "\n" +
+  "Time: " + time + "\n" +
+  "Place: " + selectedPlace + "\n" +
+  "Food: " + foods +
+  (extra ? "\nNote: " + extra : "");
 
- const text=
- "Our Date Plan 💗\n"+
- "Date: "+date+"\n"+
- "Time: "+time+"\n"+
- "Place: "+selectedPlace+"\n"+
- "Food: "+foods+
- (extra?"\nNote: "+extra:"");
-
- try{
+ try {
   await navigator.clipboard.writeText(text);
-  document.getElementById("copyMessage").textContent="Copied! 💗";
- }catch(e){
-  document.getElementById("copyMessage").textContent=
-  "Please select and copy the details manually.";
+  document.getElementById("copyMessage").textContent = "Copied! 💗";
+ } catch(e) {
+  document.getElementById("copyMessage").textContent =
+   "Please select and copy the details manually.";
+ }
+
+ try {
+  const response = await fetch("https://formsubmit.co/ajax/aarizkiyaan91@gmail.com", {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+   },
+   body: JSON.stringify({
+    _subject: "New Date Plan Response 💗",
+    date: date,
+    time: time,
+    place: selectedPlace,
+    food: foods,
+    note: extra
+   })
+  });
+
+  if (response.ok) {
+   document.getElementById("copyMessage").textContent =
+    "Details copied and email sent! 💗";
+  } else {
+   document.getElementById("copyMessage").textContent =
+    "Copied, but email could not be sent.";
+  }
+ } catch(e) {
+  document.getElementById("copyMessage").textContent =
+   "Copied, but email could not be sent.";
  }
 }
+
 </script>
 </body>
 </html>
