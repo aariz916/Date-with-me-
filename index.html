@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Date With You ♡</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'Trebuchet MS',sans-serif;
+background:linear-gradient(135deg,#ffe0eb,#fff5f8,#fce4ec);
+color:#683b50;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+
+.container{
+background:#ffffffed;
+width:100%;
+max-width:440px;
+padding:28px 22px;
+border-radius:26px;
+text-align:center;
+box-shadow:0 12px 40px #b65d7b25;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.heart{
+font-size:55px;
+margin-bottom:15px;
+animation:beat 1.3s infinite;
+}
+
+@keyframes beat{
+50%{transform:scale(1.15)}
+}
+
+h1{
+font-family:Georgia,serif;
+font-size:30px;
+margin-bottom:13px;
+}
+
+p{
+color:#997184;
+line-height:1.7;
+margin-bottom:18px;
+}
+
+button{
+border:0;
+border-radius:30px;
+padding:13px 24px;
+font-size:15px;
+cursor:pointer;
+margin:7px;
+}
+
+.yes,.primary{
+background:#df759a;
+color:white;
+}
+
+.primary{
+width:100%;
+margin:15px 0 0;
+}
+
+label{
+display:block;
+text-align:left;
+font-size:14px;
+margin:13px 0 6px;
+}
+
+input,select,textarea{
+width:100%;
+padding:13px;
+border:1px solid #edc4d4;
+border-radius:12px;
+background:#fffafd;
+color:#683b50;
+font-size:14px;
+}
+
+textarea{
+min-height:75px;
+resize:vertical;
+}
+
+.option{
+display:block;
+background:#fff1f6;
+padding:13px;
+margin:9px 0;
+border-radius:12px;
+text-align:left;
+}
+
+.option input{
+width:auto;
+margin-right:8px;
+}
+
+.summary{
+background:#fff1f6;
+padding:17px;
+border-radius:15px;
+text-align:left;
+line-height:2;
+overflow-wrap:anywhere;
+}
+
+.small{
+font-size:12px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- WELCOME PAGE -->
+
+<section class="page active" id="page1">
+
+<div class="heart">💗</div>
+
+<h1>Hey, You!</h1>
+
+<p>
+I have a little question for you...<br>
+Would you like to go on a date with me?
+</p>
+
+<button class="yes" onclick="showPage(2)">
+YES! ♡
+</button>
+
+<p class="small">
+A little question, a little courage. 🤍
+</p>
+
+</section>
+
+
+<!-- PERSONAL DETAILS -->
+
+<section class="page" id="page2">
+
+<div class="heart">🥹</div>
+
+<h1>Yay! You said yes!</h1>
+
+<p>Let's plan our little date.</p>
+
+<label>Your name</label>
+<input id="name" placeholder="Your lovely name">
+
+<label>Choose your date</label>
+<input type="date" id="date">
+
+<label>Preferred time</label>
+<select id="time">
+<option value="">Select time</option>
+<option>10 AM - 12 PM</option>
+<option>12 PM - 3 PM</option>
+<option>3 PM - 6 PM</option>
+<option>6 PM - 8 PM</option>
+</select>
+
+<button class="primary" onclick="next(3)">
+Continue ♡
+</button>
+
+</section>
+
+
+<!-- PATNA LOCATIONS -->
+
+<section class="page" id="page3">
+
+<div class="heart">📍</div>
+
+<h1>Where shall we go?</h1>
+
+<p>Pick your favourite place in Patna.</p>
+
+<label>Select a location</label>
+
+<select id="location">
+
+<option value="">Choose a date spot</option>
+
+<optgroup label="Parks & Nature">
+<option>Eco Park</option>
+<option>Buddha Smriti Park</option>
+<option>Gandhi Maidan</option>
+<option>Patna Zoo</option>
+<option>JP Ganga Path - Marine Drive</option>
+</optgroup>
+
+<optgroup label="Museums & Culture">
+<option>Bihar Museum</option>
+<option>Patna Museum</option>
+<option>Golghar</option>
+<option>Indira Gandhi Planetarium</option>
+<option>Takht Sri Patna Sahib</option>
+</optgroup>
+
+<optgroup label="Shopping & Entertainment">
+<option>P&M Mall</option>
+<option>City Centre Mall</option>
+<option>Funtasia Water Park</option>
+</optgroup>
+
+<optgroup label="Riverside">
+<option>Gandhi Ghat</option>
+<option>NIT Ghat</option>
+<option>Collectorate Ghat</option>
+</optgroup>
+
+<option>My own favourite place</option>
+
+</select>
+
+<label>Or suggest another place</label>
+<input id="customLocation"
+placeholder="Enter your preferred location">
+
+<button class="primary" onclick="next(4)">
+Next →
+</button>
+
+</section>
+
+
+<!-- DATE ACTIVITY -->
+
+<section class="page" id="page4">
+
+<div class="heart">🌷</div>
+
+<h1>What's the vibe?</h1>
+
+<p>What would you like to do?</p>
+
+<label class="option">
+<input type="radio" name="activity" value="Coffee Date ☕">
+Coffee Date ☕
+</label>
+
+<label class="option">
+<input type="radio" name="activity" value="Movie Date 🎬">
+Movie Date 🎬
+</label>
+
+<label class="option">
+<input type="radio" name="activity" value="Long Walk 🌙">
+Long Walk 🌙
+</label>
+
+<label class="option">
+<input type="radio" name="activity" value="Shopping 🛍️">
+Shopping 🛍️
+</label>
+
+<label class="option">
+<input type="radio" name="activity" value="Dinner Date 🍽️">
+Dinner Date 🍽️
+</label>
+
+<label class="option">
+<input type="radio" name="activity" value="Exploring Patna ❤️">
+Just Exploring Patna ❤️
+</label>
+
+<button class="primary" onclick="next(5)">
+Continue ♡
+</button>
+
+</section>
+
+
+<!-- FOOD PREFERENCES -->
+
+<section class="page" id="page5">
+
+<div class="heart">🍓</div>
+
+<h1>One Last Thing!</h1>
+
+<p>What should we eat?</p>
+
+<label class="option">
+<input type="radio" name="food" value="Pizza 🍕">
+Pizza 🍕
+</label>
+
+<label class="option">
+<input type="radio" name="food" value="Burgers 🍔">
+Burgers 🍔
+</label>
+
+<label class="option">
+<input type="radio" name="food" value="Momos 🥟">
+Momos 🥟
+</label>
+
+<label class="option">
+<input type="radio" name="food" value="Ice Cream 🍦">
+Ice Cream 🍦
+</label>
+
+<label class="option">
+<input type="radio" name="food" value="Street Food 🌮">
+Street Food 🌮
+</label>
+
+<label class="option">
+<input type="radio" name="food" value="Anything works ❤️">
+Anything works ❤️
+</label>
+
+<label>Any special message for me?</label>
+
+<textarea id="message"
+placeholder="Write something cute..."></textarea>
+
+<button class="primary" onclick="finish()">
+Submit My Answers 💌
+</button>
+
+</section>
+
+
+<!-- FINAL MESSAGE -->
+
+<section class="page" id="page6">
+
+<div class="heart">💌</div>
+
+<h1>One Little Thing... ♡</h1>
+
+<p>
+Maybe this is just a little date invitation,
+but who knows? It could be the beginning
+of something beautiful.
+</p>
+
+<p>
+I don't promise a perfect day, but I do
+promise good conversations, genuine smiles,
+and some lovely memories.
+</p>
+
+<p>
+So, let's make this day a little special. 🌷
+</p>
+
+<h3 style="color:#d96e96;margin:20px 0;">
+Looking forward to seeing you. ♡
+</h3>
+
+<div class="summary" id="summary"></div>
+
+<p style="margin-top:20px">
+With a little smile, 🤍
+</p>
+
+<button class="primary" onclick="copyDetails()">
+Copy Date Details 💗
+</button>
+
+</section>
+
+</div>
+
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+function showPage(n){
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+$('page'+n).classList.add('active');
+
+window.scrollTo(0,0);
+
+}
+
+function next(n){
+
+if(n===3){
+
+if(!$('name').value.trim() ||
+!$('date').value || !$('time').value){
+
+alert('Please fill in your details first! ♡');
+return;
+
+}
+
+}
+
+if(n===4){
+
+if(!$('location').value &&
+!$('customLocation').value.trim()){
+
+alert('Please choose a location! ♡');
+return;
+
+}
+
+}
+
+if(n===5){
+
+if(!document.querySelector(
+'input[name="activity"]:checked')){
+
+alert('Please select an activity! ♡');
+return;
+
+}
+
+}
+
+showPage(n);
+
+}
+
+let finalDetails='';
+
+function finish(){
+
+const food=document.querySelector(
+'input[name="food"]:checked'
+);
+
+const activity=document.querySelector(
+'input[name="activity"]:checked'
+);
+
+if(!food){
+
+alert('Please choose your favourite food! 🍓');
+return;
+
+}
+
+const dateObj=new Date($('date').value+'T12:00:00');
+
+const formattedDate=dateObj.toLocaleDateString(
+'en-IN',
+{day:'numeric',month:'long',year:'numeric'}
+);
+
+const location=$('customLocation').value.trim()
+||$('location').value;
+
+const details={
+name:$('name').value.trim(),
+date:formattedDate,
+time:$('time').value,
+location:location,
+activity:activity.value,
+food:food.value,
+message:$('message').value.trim() || 'No message'
+};
+
+finalDetails=
+`♡ MY DATE PLAN ♡
+
+Name: ${details.name}
+Date: ${details.date}
+Time: ${details.time}
+Location: ${details.location}
+Activity: ${details.activity}
+Food: ${details.food}
+Message: ${details.message}`;
+
+$('summary').textContent=finalDetails;
+
+showPage(6);
+
+}
+
+function copyDetails(){
+
+if(navigator.clipboard && window.isSecureContext){
+
+navigator.clipboard.writeText(finalDetails)
+.then(()=>alert('Date details copied! ♡'))
+.catch(()=>alert('Please copy manually.'));
+
+}else{
+
+alert('Please copy the details manually.');
+
+}
+
+}
+
+const today=new Date();
+
+$('date').min=[
+today.getFullYear(),
+String(today.getMonth()+1).padStart(2,'0'),
+String(today.getDate()).padStart(2,'0')
+].join('-');
+
+</script>
+
+</body>
+</html>
