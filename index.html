@@ -364,6 +364,21 @@ function finish(){
   summary.appendChild(line);
  }
 
+fetch("https://formsubmit.co/ajax/aarizkiyaan91@gmail.com", {
+ method: "POST",
+ headers: {
+  "Content-Type": "application/json",
+  "Accept": "application/json"
+ },
+ body: JSON.stringify({
+  _subject: "New Date Plan Response 💗",
+  date: date,
+  time: time,
+  place: selectedPlace,
+  food: foods,
+  note: extra
+ })
+});
  showStep("done");
  celebrate();
 }
@@ -392,34 +407,6 @@ async function copyPlan(){
    "Please select and copy the details manually.";
  }
 
- try {
-  const response = await fetch("https://formsubmit.co/ajax/aarizkiyaan91@gmail.com", {
-   method: "POST",
-   headers: {
-    "Content-Type": "application/json",
-    "Accept": "application/json"
-   },
-   body: JSON.stringify({
-    _subject: "New Date Plan Response 💗",
-    date: date,
-    time: time,
-    place: selectedPlace,
-    food: foods,
-    note: extra
-   })
-  });
-
-  if (response.ok) {
-   document.getElementById("copyMessage").textContent =
-    "Details copied and email sent! 💗";
-  } else {
-   document.getElementById("copyMessage").textContent =
-    "Copied, but email could not be sent.";
-  }
- } catch(e) {
-  document.getElementById("copyMessage").textContent =
-   "Copied, but email could not be sent.";
- }
 }
 
 </script>
